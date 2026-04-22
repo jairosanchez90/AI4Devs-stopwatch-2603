@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cronómetro & Cuenta Regresiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app">
+    <h1 class="app-title">Stopwatch</h1>
+
+    <!-- Tab navigation -->
+    <nav class="tabs" role="tablist" aria-label="Modo">
+      <button class="tab active" id="tab-stopwatch" role="tab" aria-selected="true" aria-controls="panel-stopwatch">
+        Cronómetro
+      </button>
+      <button class="tab" id="tab-countdown" role="tab" aria-selected="false" aria-controls="panel-countdown">
+        Cuenta Regresiva
+      </button>
+    </nav>
+
+    <!-- ── CRONÓMETRO ─────────────────────────────────────── -->
+    <section id="panel-stopwatch" class="panel" role="tabpanel" aria-labelledby="tab-stopwatch">
+
+      <div class="display" aria-live="off" aria-label="Tiempo transcurrido">
+        <span class="time-main" id="sw-display">00:00:00</span>
+        <span class="time-ms"   id="sw-ms">000</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-green" id="sw-start" aria-label="Iniciar cronómetro">Start</button>
+        <button class="btn btn-red"   id="sw-reset" aria-label="Reiniciar cronómetro">Clear</button>
+      </div>
+
+    </section>
+
+    <!-- ── CUENTA REGRESIVA ───────────────────────────────── -->
+    <section id="panel-countdown" class="panel hidden" role="tabpanel" aria-labelledby="tab-countdown">
+
+      <!-- Inputs de tiempo -->
+      <div class="cd-inputs" id="cd-inputs">
+        <label class="cd-field">
+          <input class="cd-input" id="cd-h"  type="number" min="0" max="99" value="0"  aria-label="Horas" />
+          <span class="cd-unit">h</span>
+        </label>
+        <span class="cd-sep">:</span>
+        <label class="cd-field">
+          <input class="cd-input" id="cd-m"  type="number" min="0" max="59" value="0"  aria-label="Minutos" />
+          <span class="cd-unit">m</span>
+        </label>
+        <span class="cd-sep">:</span>
+        <label class="cd-field">
+          <input class="cd-input" id="cd-s"  type="number" min="0" max="59" value="0"  aria-label="Segundos" />
+          <span class="cd-unit">s</span>
+        </label>
+      </div>
+
+      <!-- Display (oculto hasta que inicia) -->
+      <div class="display hidden" id="cd-display-wrap" aria-live="assertive" aria-label="Tiempo restante">
+        <span class="time-main" id="cd-display">00:00:00</span>
+        <span class="time-ms"   id="cd-ms">000</span>
+      </div>
+
+      <!-- Aviso de fin -->
+      <div class="cd-alert hidden" id="cd-alert" role="alert">
+        ¡Tiempo completado!
+      </div>
+
+      <!-- Error de validación -->
+      <div class="cd-error hidden" id="cd-error" role="alert">
+        Ingresa un tiempo mayor a cero.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-green" id="cd-start"  aria-label="Iniciar cuenta regresiva">Start</button>
+        <button class="btn btn-yellow" id="cd-pause" aria-label="Pausar cuenta regresiva" disabled>Pause</button>
+        <button class="btn btn-red"   id="cd-reset"  aria-label="Reiniciar cuenta regresiva">Reset</button>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

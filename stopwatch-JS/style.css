@@ -1,0 +1,285 @@
+/* ── Reset & base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #1a1d2e;
+  --surface:     #23273a;
+  --display-bg:  #e8eaf6;
+  --display-border: #9fa8da;
+  --text:        #f0f2ff;
+  --text-muted:  #8890b0;
+  --green:       #43a047;
+  --green-hover: #388e3c;
+  --green-active:#2e7d32;
+  --red:         #e53935;
+  --red-hover:   #c62828;
+  --red-active:  #b71c1c;
+  --yellow:      #fb8c00;
+  --yellow-hover:#ef6c00;
+  --yellow-active:#e65100;
+  --tab-active:  #5c6bc0;
+  --tab-hover:   #3d4470;
+  --radius:      14px;
+  --shadow:      0 8px 32px rgba(0,0,0,.45);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+/* ── App card ─────────────────────────────────────────────── */
+.app {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem 2rem;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.app-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.4rem;
+  letter-spacing: .15em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  width: 100%;
+  background: rgba(255,255,255,.05);
+  border-radius: 8px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.tab {
+  flex: 1;
+  padding: .55rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.tab:hover  { background: var(--tab-hover); color: var(--text); }
+.tab.active { background: var(--tab-active); color: #fff; }
+
+/* ── Panels ───────────────────────────────────────────────── */
+.panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hidden { display: none !important; }
+
+/* ── Display (shared by both modes) ──────────────────────── */
+.display {
+  width: 100%;
+  background: var(--display-bg);
+  border: 3px solid var(--display-border);
+  border-radius: 12px;
+  padding: 1.2rem 1.6rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  box-shadow: inset 0 2px 8px rgba(92,107,192,.15);
+}
+
+/* Large digit readout */
+.time-main {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(3rem, 12vw, 5rem);
+  font-weight: 700;
+  color: #1a1d2e;
+  letter-spacing: .04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Milliseconds — small, bottom-right */
+.time-ms {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(.75rem, 2.5vw, 1rem);
+  color: #3949ab;
+  align-self: flex-end;
+  margin-top: .25rem;
+  line-height: 1;
+}
+
+/* ── Countdown-specific inputs ────────────────────────────── */
+.cd-inputs {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.cd-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+}
+
+.cd-input {
+  width: 4.5rem;
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  background: var(--display-bg);
+  border: 2px solid var(--display-border);
+  border-radius: 8px;
+  color: #1a1d2e;
+  padding: .4rem .2rem;
+  /* hide number spinners */
+  -moz-appearance: textfield;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.cd-input::-webkit-inner-spin-button,
+.cd-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+.cd-input:focus {
+  border-color: var(--tab-active);
+  box-shadow: 0 0 0 3px rgba(92,107,192,.3);
+}
+
+.cd-unit {
+  font-size: .75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.cd-sep {
+  font-family: 'Space Mono', monospace;
+  font-size: 2rem;
+  color: var(--text-muted);
+  line-height: 1;
+  margin-bottom: 1.2rem; /* align with input mid */
+}
+
+/* ── Alert & Error ────────────────────────────────────────── */
+.cd-alert {
+  width: 100%;
+  text-align: center;
+  background: #e53935;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: .05em;
+  padding: .75rem 1rem;
+  border-radius: 8px;
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 1;   transform: scale(1);    }
+  to   { opacity: .85; transform: scale(1.015); }
+}
+
+.cd-error {
+  width: 100%;
+  text-align: center;
+  background: rgba(229,57,53,.15);
+  border: 1px solid #e53935;
+  color: #ef9a9a;
+  font-size: .9rem;
+  padding: .5rem 1rem;
+  border-radius: 8px;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.btn {
+  flex: 1;
+  min-width: 110px;
+  max-width: 180px;
+  padding: .9rem 1.4rem;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  transition: background .15s, transform .1s, box-shadow .15s;
+  position: relative;
+  top: 0;
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn:not(:disabled):hover  { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+.btn:not(:disabled):active { transform: translateY(1px);  box-shadow: 0 2px 6px rgba(0,0,0,.3);  }
+
+.btn-green  { background: var(--green); }
+.btn-green:not(:disabled):hover  { background: var(--green-hover); }
+.btn-green:not(:disabled):active { background: var(--green-active); }
+
+.btn-red    { background: var(--red); }
+.btn-red:not(:disabled):hover  { background: var(--red-hover); }
+.btn-red:not(:disabled):active { background: var(--red-active); }
+
+.btn-yellow { background: var(--yellow); }
+.btn-yellow:not(:disabled):hover  { background: var(--yellow-hover); }
+.btn-yellow:not(:disabled):active { background: var(--yellow-active); }
+
+/* ── Countdown "ringing" state ────────────────────────────── */
+.display.ringing {
+  animation: ring-flash .4s ease-in-out infinite alternate;
+}
+
+@keyframes ring-flash {
+  from { background: var(--display-bg); border-color: var(--display-border); }
+  to   { background: #ffcdd2;           border-color: #e53935; }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .app { padding: 1.8rem 1rem 1.5rem; gap: 1.2rem; }
+
+  .cd-input { width: 3.5rem; font-size: 1.5rem; }
+  .cd-sep   { font-size: 1.5rem; }
+
+  .btn { min-width: 80px; font-size: .95rem; padding: .75rem 1rem; }
+}
